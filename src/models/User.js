@@ -7,7 +7,16 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true },
     role: { type: String, enum: ['student', 'admin'], default: 'student' },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    // Runs whenever a user is sent as JSON, so no route can leak the hash.
+    toJSON: {
+      transform(_doc, ret) {
+        delete ret.password;
+        return ret;
+      },
+    },
+  }
 );
 
 userSchema.index({ email: 1 }, { unique: true });
