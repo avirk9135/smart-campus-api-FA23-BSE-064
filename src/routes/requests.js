@@ -2,7 +2,7 @@ const express = require('express');
 const ServiceRequest = require('../models/ServiceRequest');
 const { authenticate, requireAdmin } = require('../middleware/auth');
 const { CATEGORIES, PRIORITIES } = require('../utils/constants');
-const { STATUSES, canTransition } = require('../utils/workflow');
+const { STATUSES, OPEN_STATUSES, canTransition } = require('../utils/workflow');
 const asyncHandler = require('../utils/asyncHandler');
 
 const router = express.Router();
@@ -88,7 +88,7 @@ router.get(
   requireAdmin,
   asyncHandler(async (req, res) => {
     const data = await ServiceRequest.aggregate([
-      { $match: { status: { $ne: 'Resolved' } } },
+      { $match: { status: { $in: OPEN_STATUSES } } },
       { $group: { _id: '$category', count: { $sum: 1 } } },
       { $project: { _id: 0, category: '$_id', count: 1 } },
       { $sort: { category: 1 } },

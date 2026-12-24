@@ -9,4 +9,7 @@ function canTransition(from, to) {
   return next === current + 1;
 }
 
-module.exports = { STATUSES, canTransition };
+// Statuses that still need work. Resolved and Closed are finished.
+const OPEN_STATUSES = ['Submitted', 'Assigned', 'In Progress'];
+
+module.exports = { STATUSES, OPEN_STATUSES, canTransition };
